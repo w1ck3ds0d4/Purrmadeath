@@ -115,9 +115,13 @@ export class ServerSocket {
     }
 
     // ── Extract IP ──────────────────────────────────────────────────────────
-    const ip = (req.headers['x-forwarded-for'] as string)?.split(',')[0].trim()
-      ?? req.socket.remoteAddress
-      ?? 'unknown';
+    // X-Forwarded-For is only trustworthy behind a proxy that sets it. This server is normally
+    // reached directly, where any client could send the header and slip past the per-IP limit
+    // below, so it is honoured only when TRUST_PROXY=1 says there is a proxy in front.
+    const forwarded = process.env.TRUST_PROXY === '1'
+      ? (req.headers['x-forwarded-for'] as string | undefined)?.split(',')[0]?.trim()
+      : undefined;
+    const ip = forwarded || req.socket.remoteAddress || 'unknown';
 
     // ── Per-IP limit (production: max 4 connections per IP) ─────────────────
     if (IS_PRODUCTION) {
