@@ -27,9 +27,9 @@ jobs:
 
       - run: npm ci
 
+      # Errors fail the run. Warnings only show up in the log.
       - name: ESLint
-        run: npx eslint . --max-warnings 0
-        continue-on-error: true
+        run: npx eslint .
 
       - name: TypeScript typecheck
         run: npx tsc --noEmit --skipLibCheck
@@ -50,7 +50,6 @@ jobs:
 
       - name: Run tests
         run: npm run test
-        continue-on-error: true
 
   security:
     name: Security Scan
@@ -67,6 +66,7 @@ jobs:
 
       - run: npm ci
 
+      # Information only: a new advisory must not block a PR that did not cause it.
       - name: Audit dependencies
         run: npm audit --audit-level=high
         continue-on-error: true
