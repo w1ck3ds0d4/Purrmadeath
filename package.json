@@ -25,6 +25,12 @@
     "aws:stop": "node scripts/aws.mjs stop",
     "aws:status": "node scripts/aws.mjs status"
   },
+  "overrides": {
+    "semver@~7.7.3": "~7.8.6",
+    "minimatch@^10.2.5": "^11.0.10",
+    "minimatch@^10.2.1": "^11.0.10",
+    "minimatch@^9.0.3": "^11.0.10"
+  },
   "dependencies": {
     "electron-updater": "^6.8.11",
     "pixi.js": "^8.23.0",
