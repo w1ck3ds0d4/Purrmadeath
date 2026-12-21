@@ -21,6 +21,11 @@ export default [
     },
   },
   {
+    // Build and deploy helpers that run in Node, not in the game.
+    files: ['scripts/**/*.{js,cjs,mjs}'],
+    languageOptions: { globals: { ...globals.node } },
+  },
+  {
     ignores: ['out/**', 'dist/**', 'node_modules/**', '*.config.*'],
   },
 ];
