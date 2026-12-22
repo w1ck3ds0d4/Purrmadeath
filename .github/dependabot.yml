@@ -20,7 +20,7 @@ updates:
       - dependency-name: "*"
         update-types: ["version-update:semver-major"]
 
-  # Workflows name their actions by major version, so every update here is a big step.
+  # updates.yml only merges npm files here. These wait for a person, so they come less often.
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
