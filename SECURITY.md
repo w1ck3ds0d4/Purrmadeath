@@ -70,13 +70,12 @@ Implemented in `src/main/index.ts`:
 - **Achievements in singleplayer are local**: meta stats live in the client's `userData`. A determined player can edit them.
 - **Anti-cheat is shallow**: server validates physics and ranges, but has no behavioral detection.
 - **Single-region online play**: one EC2 instance. A targeted DoS would take it offline; rate limiting is in place but there is no upstream WAF.
-- **Dependency surface**: Pixi.js, `ws`, `electron`, `electron-updater`, `simplex-noise`. Updates are manual; there is no Dependabot config in the repo.
+- **Dependency surface**: Pixi.js, `ws`, `electron`, `electron-updater`, `simplex-noise`. Small updates merge by themselves once every test passed and every version is at least 7 days old (`updates.yml`). Bigger ones, such as the next major of Electron, are made by hand.
 - **Logging is local**: `GameLogger` writes to disk only; there is no remote crash or telemetry pipeline.
 
 ## Hardening Roadmap
 
 - Code-sign the Windows installer.
 - Sign or HMAC save files to detect tampering.
-- Add Dependabot or Renovate for automated dependency PRs.
 - Region failover or read-only fallback for the public server.
 - Optional account-bound progression to reduce save-edit motivation.
