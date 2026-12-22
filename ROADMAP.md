@@ -16,8 +16,8 @@ low, and no new feature branch opens without the maintainer reopening the projec
 
 No new features without the maintainer's go.
 
-- [ ] **Triage the open Dependabot alerts**: this is a public repo with the highest Dependabot alert count in the batch. Sort by severity and clear or dismiss each with a reason. Done when: the repo's Security tab shows 0 open alerts, or every remaining one has a dismissal reason recorded.
-- [ ] **Keep CI and Dependabot Updates green**: review and merge patch/minor dependency PRs as they land; treat any major bump or new alert as priority. Done when: no open Dependabot PR is older than 14 days and CI is green on main.
+- [x] **Triage the open Dependabot alerts**: this is a public repo with the highest Dependabot alert count in the batch. Sort by severity and clear or dismiss each with a reason. Done when: the repo's Security tab shows 0 open alerts, or every remaining one has a dismissal reason recorded. (#143)
+- [x] **Keep CI and Dependabot Updates green**: review and merge patch/minor dependency PRs as they land; treat any major bump or new alert as priority. Done when: no open Dependabot PR is older than 14 days and CI is green on main. (#145)
 - [ ] **Reconfirm ROADMAP.md and CHANGELOG.md match the shipped v1.4.0 state**: both were last substantively touched in May. Done when: a read-through finds no claim that contradicts the current `src/`/`server/` code or the latest release notes.
 
 ## Next

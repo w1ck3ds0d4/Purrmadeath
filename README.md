@@ -37,7 +37,7 @@ Built with Electron, Pixi.js and a Node.js WebSocket game server written in Type
 | Build | `electron-vite`, `esbuild` (bundled server), `electron-builder` (Windows NSIS installer) |
 | Auto-update | `electron-updater` against GitHub Releases |
 | Tests | Vitest |
-| CI/CD | GitHub Actions: lint, typecheck, tests, installer build, and a manual EC2 deploy workflow |
+| CI/CD | GitHub Actions: lint, typecheck, tests, game and server build, installer build, weekly small updates, and a manual EC2 deploy workflow |
 
 ## Prerequisites
 
@@ -185,7 +185,7 @@ npm run lint          # eslint src server shared
 npm run typecheck     # tsc --noEmit
 ```
 
-CI runs lint, typecheck and tests together, so run all three before opening a pull request. Test files live under `tests/` (`tests/server`, `tests/shared`).
+CI runs lint, typecheck and tests, then builds the game and the server. Run the first three before opening a pull request. Test files live under `tests/` (`tests/server`, `tests/shared`).
 
 ## Releasing a new version
 
