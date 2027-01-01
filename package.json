@@ -33,21 +33,21 @@
   },
   "dependencies": {
     "electron-updater": "^6.8.11",
-    "pixi.js": "^8.23.0",
+    "pixi.js": "^8.24.0",
     "simplex-noise": "^4.0.1",
-    "ws": "^8.23.2"
+    "ws": "^8.23.4"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@types/node": "^26.6.12",
     "@types/ws": "^8.18.2",
-    "@typescript-eslint/eslint-plugin": "^8.76.0",
+    "@typescript-eslint/eslint-plugin": "^8.77.0",
     "@typescript-eslint/parser": "^8.65.0",
-    "electron": "^45.7.0",
+    "electron": "^45.8.2",
     "electron-builder": "^26.18.0",
     "electron-vite": "^6.0.0",
     "eslint": "^10.17.0",
-    "globals": "^17.15.0",
+    "globals": "^17.15.1",
     "nodemon": "^3.1.4",
     "tsx": "^4.23.16",
     "typescript": "^5.5.0",
